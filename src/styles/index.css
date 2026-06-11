@@ -1,0 +1,79 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+    /* Warm cream/beige — matches the venue walls */
+    --page-bg: 245 237 214;
+    --page-fg: 30 21 9;
+  }
+
+  .dark {
+    color-scheme: dark;
+    /* Deep warm brown instead of cold navy */
+    --page-bg: 28 18 6;
+    --page-fg: 245 237 214;
+  }
+
+  html {
+    @apply scroll-smooth;
+  }
+
+  body {
+    @apply font-body antialiased transition-colors duration-300;
+    background:
+      radial-gradient(circle at top left,  rgba(201, 168, 76, 0.20), transparent 30%),
+      radial-gradient(circle at bottom right, rgba(59, 42, 20, 0.10), transparent 32%),
+      rgb(var(--page-bg));
+    color: rgb(var(--page-fg));
+  }
+
+  a {
+    @apply transition-colors duration-200;
+  }
+
+  ::selection {
+    background: rgba(201, 168, 76, 0.35);
+  }
+}
+
+@layer components {
+  .glass-panel {
+    @apply border border-amber-200/40 bg-amber-50/70 shadow-glass backdrop-blur-xl
+           dark:border-amber-900/30 dark:bg-stone-900/70;
+  }
+
+  .section-shell {
+    @apply relative overflow-hidden py-20 sm:py-24;
+  }
+
+  .luxury-border {
+    position: relative;
+  }
+
+  .luxury-border::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(
+      135deg,
+      rgba(201, 168, 76, 0.80),
+      rgba(245, 237, 214, 0.60),
+      rgba(59, 42, 20, 0.30)
+    );
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+            mask-composite: exclude;
+    pointer-events: none;
+  }
+
+  .text-gradient {
+    @apply bg-gradient-to-r from-gold-500 via-amber-200 to-champagne bg-clip-text text-transparent;
+  }
+}

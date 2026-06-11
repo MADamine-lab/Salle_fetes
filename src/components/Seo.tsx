@@ -1,0 +1,16 @@
+import { useEffect } from 'react';
+
+export const Seo = ({ title, description }: { title: string; description: string }) => {
+  useEffect(() => {
+    document.title = title;
+
+    const metaDescription = document.querySelector('meta[name="description"]') ?? document.createElement('meta');
+    metaDescription.setAttribute('name', 'description');
+    metaDescription.setAttribute('content', description);
+    if (!metaDescription.parentNode) {
+      document.head.appendChild(metaDescription);
+    }
+  }, [description, title]);
+
+  return null;
+};
